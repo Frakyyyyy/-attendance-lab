@@ -1,0 +1,94 @@
+dy {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+nav, .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+nav ul {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+.content {
+    background: white;
+}
+
+.site-footer {
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 16px 24px;
+    background: #2c3e50;
+    color: #ecf0f1;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: #1a73e8;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.auth-menu {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin-top: 8px;
+}
+
+.form-row { margin-bottom: 12px; }
+.form-row.has-error input,
+.form-row.has-error select { border: 1px solid #c0392b; }
+.field-error { color: #c0392b; font-size: 13px; margin-top: 4px; }
+.help { color: #7f8c8d; display: block; font-size: 12px; }
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+.attendance-table th,
+.attendance-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+.attendance-table th { background: #ecf0f1; }
+
+.form-row { margin-bottom: 12px; }
+.form-row label { display: block; font-weight: bold; margin-bottom: 4px; }
+
+.form-row.has-error input,
+.form-row.has-error select {
+    border: 1px solid #c0392b;
+    background: #fdecea;
+}
+
+.field-error {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.help {
+    color: #7f8c8d;
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+}
