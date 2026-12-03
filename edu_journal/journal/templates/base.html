@@ -7,44 +7,42 @@
     <link href="{% static 'journal/css/styles.css' %}" rel="stylesheet">
 </head>
 <body>
+
     <nav>
         <ul>
-            {% for item in menu_items %}
-                {% if not item.staff_only or user.is_staff %}
-                    <li><a href="{% url item.url_name %}">{{ item.title }}</a></li>
-                {% endif %}
+           {% for item in menu_items %}
+    {% if not item.staff_only or user.is_staff %}
+        {% if item.url_name != 'register' or not user.is_authenticated %}
+            <li>
+                <a href="{% url item.url_name %}">{{ item.title }}</a>
+            </li>
+        {% endif %}
+    {% endif %}
             {% endfor %}
         </ul>
-    </nav>
-<nav>
-    <ul>
-        {% for item in menu_items %}
-            {% if not item.staff_only or user.is_staff %}
-                <li><a href="{% url item.url_name %}">{{ item.title }}</a></li>
+
+        <ul class="auth-menu">
+            {% if user.is_authenticated %}
+                <li>Привет, {{ user.username }}!</li>
+                <li>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Выйти</button>
+                    </form>
+                </li>
+            {% else %}
+                <li><a href="{% url 'login' %}">Войти</a></li>
             {% endif %}
-        {% endfor %}
-    </ul>
-    <ul class="auth-menu">
-        {% if user.is_authenticated %}
-            <li>Привет, {{ user.username }}!</li>
-            <li>
-                <form method="post" action="{% url 'logout' %}" style="display:inline">
-                    {% csrf_token %}
-                    <button type="submit" class="link-button">Выйти</button>
-                </form>
-            </li>
-        {% else %}
-            <li><a href="{% url 'login' %}">Войти</a></li>
-        {% endif %}
-    </ul>
-</nav>
+        </ul>
+    </nav>
+
     <main class="content">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- 3. Подвал -->
     <footer class="site-footer">
         <p>Электронный журнал посещаемости.</p>
     </footer>
+
 </body>
 </html>
