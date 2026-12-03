@@ -2,7 +2,6 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.shortcuts import redirect, render
-
 from .forms import AttendanceForm, RegisterForm
 from .models import Student, Attendance
 
@@ -67,6 +66,7 @@ def add_attendance(request):
         {'form': form},
     )
 
+@login_required(login_url='login')
 def attendance_list(request):
     records = Attendance.objects.select_related('student', 'student__group').order_by('-date')
     return render(
