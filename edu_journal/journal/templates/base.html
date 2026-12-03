@@ -13,12 +13,14 @@
            {% for item in menu_items %}
     {% if not item.staff_only or user.is_staff %}
         {% if item.url_name != 'register' or not user.is_authenticated %}
-            <li>
-                <a href="{% url item.url_name %}">{{ item.title }}</a>
-            </li>
+            {% if item.url_name != 'attendance_list' or user.is_authenticated %}
+                <li>
+                    <a href="{% url item.url_name %}">{{ item.title }}</a>
+                </li>
+            {% endif %}
         {% endif %}
     {% endif %}
-            {% endfor %}
+{% endfor %}
         </ul>
 
         <ul class="auth-menu">
